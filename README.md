@@ -10,6 +10,8 @@ Sitio estático en español para documentar planes y casos de prueba de API y we
 - **recomendaciones al desarrollador (API) (`pages/recomendaciones-desarrollador.html`):** mejoras para validación, autenticación, puertos y CI.
 - **Plan de pruebas web (`pages/formato-plan-pruebas-web.html`):** plan automatizado para `http://localhost:4200/inicio`.
 - **Casos de Prueba web (`pages/casos-prueba-web.html`):** plantilla de casos con Gherkin y escenarios sugeridos.
+- **Colección Postman:** `docs/Evaluación Full Stack Java API semana 4.postman_collection.json` contiene las solicitudes utilizadas para las pruebas API.
+- **Casos de Prueba web (`docs/casosDePrueba-web.md`):** documenta los 21 escenarios E2E propuestos para la aplicación web.
 
 ## Estructura
 
@@ -30,6 +32,8 @@ Sitio estático en español para documentar planes y casos de prueba de API y we
 │       ├── casos-prueba.js
 │       └── plan-pruebas.js
 └── docs/
+    ├── Evaluación Full Stack Java API semana 4.postman_collection.json
+    ├── casosDePrueba-web.md
     ├── casosDePrueba.md
     └── planDePruebas.md
 ```
