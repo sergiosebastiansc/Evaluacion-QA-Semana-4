@@ -1724,7 +1724,7 @@ El servicio de adjuntos está activo. El ID utilizado no existe en la base de da
 HTTP 404 (Not Found). Cuerpo JSON con mensaje indicando que el adjunto no existe y no puede actualizarse.
 
 **Resultado de Ejecución**  
-_Ejecutado con Collection Runner de Postman (36 peticiones, 140/140 tests de la colección OK)._
+_Ejecutado con Collection Runner de Postman (35 peticiones, 140/140 tests de la colección OK)._
 
 | Campo | Detalle |
 | --- | --- |
