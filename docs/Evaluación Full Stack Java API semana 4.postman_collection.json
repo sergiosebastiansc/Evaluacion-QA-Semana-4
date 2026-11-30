@@ -1,0 +1,1651 @@
+{
+  "info": {
+    "_postman_id": "1ad8a64c-399a-476e-8d47-3b4388ac9413",
+    "name": "Evaluación Full Stack Java - Semana 2",
+    "description": "Colección de los microservicios de candidatos, adjuntos y comentarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59166497",
+    "_collection_link": "https://go.postman.co/collection/59166497-1ad8a64c-399a-476e-8d47-3b4388ac9413?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Candidatos",
+      "item": [
+        {
+          "name": "Listar candidatos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-001 - Status 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-001 - Content-Type es application/json\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-001 - El body es un objeto de paginación o array\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.oneOf([",
+                  "        json instanceof Array ? json : null,",
+                  "        typeof json === \"object\" ? json : null",
+                  "    ]);",
+                  "    // Acepta tanto array directo como objeto paginado con campo content",
+                  "    const lista = Array.isArray(json) ? json : json.content;",
+                  "    pm.expect(lista).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-001 - El array de candidatos no está vacío\", function () {",
+                  "    pm.expect(pm.response.json().content).to.have.length.above(0);",
+                  " });",
+                  "pm.test(\"TC-001 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos?page=0&size=20",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar candidatos con secundarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-002 - Status 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-002 - Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-002 - El body es un array\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const lista = Array.isArray(json) ? json : json.content;",
+                  "    pm.expect(lista).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-002 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/completo",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "completo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar candidato por Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-003 - Status 200 OK\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"TC-003 - Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\npm.test(\"TC-003 - El body contiene un objeto candidato con ID\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    pm.expect(json).to.have.property(\"id\");\n});\n\n\npm.test(\"TC-003 - El nombre del candidato no está vacío\", function () {\n    const json = pm.response.json();\n    pm.expect(json.nombre).to.not.be.empty;\n});\n\npm.test(\"TC-003 - el ID del candidato es un número\", function () {\n    const json = pm.response.json();\n    pm.expect(json.id).to.be.a('number');\n});\n\npm.test(\"TC-003 - Tiempo de respuesta menor a 1500ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(1500);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/1",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar candidato con Id inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N01 - Status 500 Internal Server Error\", function () {\n    pm.response.to.have.status(500);\n});\n\npm.test(\"TC-N01 - body contiene el mensaje 'Error interno'\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.title).to.eql(\"Error interno\");\n});\n\npm.test(\"TC-N01 - Tiempo de respuesta menor a 1500ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(1500);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/aa",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "aa"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar candidato con Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N02 - Status 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"TC-N02 - el body contiene explicacion del error\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"Candidato no encontrado: 99999\");",
+                  "});",
+                  "pm.test(\"TC-N02 - contentido de la respuesta es un objeto JSON\", function () {",
+                  "    pm.expect(pm.response.json()).to.be.an('object');",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N02 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/99999",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar candidato completo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-004 - Status 200 OK\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"TC-004 - Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\npm.test(\"TC-004 - El body contiene un objeto candidato con ID\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    pm.expect(json).to.have.property(\"id\");\n});\n\npm.test(\"TC-004 - El candidato tiene campos de datos secundarios\", function () {\n    const json = pm.response.json();\n    // Verifica que existan campos de relaciones (comentarios y/o adjuntos)\n    const tieneSecundarios = json.hasOwnProperty(\"comentarios\") || json.hasOwnProperty(\"adjuntos\");\n    pm.expect(tieneSecundarios).to.be.true;\n});\n\npm.test(\"TC-004 - Tiempo de respuesta menor a 1500ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(1500);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/1/completo",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "1",
+                "completo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar candidato completo con Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N03 - Status  404 Not found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N03 - el body es un objeto JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"TC-N03 - el body contiene explicacion del error\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"Candidato no encontrado: 99999\");",
+                  "});",
+                  "pm.test(\"TC-N03 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/99999/completo",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "99999",
+                "completo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear candidato con secundarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-005 - Status 201 Created\", function () {\n    pm.response.to.have.status(201);\n});\n\npm.test(\"TC-005 - Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\npm.test(\"TC-005 - El body contiene el candidato creado con ID\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    pm.expect(json).to.have.property(\"id\");\n});\n\npm.test(\"TC-005 - Guarda candidatoId en variable de colección\", function () {\n    const json = pm.response.json();\n    pm.expect(json.id).to.exist;\n    pm.collectionVariables.set(\"candidatoId\", json.id);\n    console.log(\"candidatoId guardado:\", json.id);\n});\n\npm.test(\"TC-005 - El candidato tiene campos de datos secundarios\", function () {\n    const json = pm.response.json();\n    // Verifica que existan campos de relaciones (comentarios y/o adjuntos)\n    const tieneSecundarios = json.hasOwnProperty(\"comentarios\") || json.hasOwnProperty(\"adjuntos\");\n    pm.expect(tieneSecundarios).to.be.true;\n});\n\npm.test(\"TC-005 - Tiempo de respuesta menor a 1500ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(1500);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"{{$randomFirstName}}\",\n  \"apellidos\": \"{{$randomLastName}}\",\n  \"email\": \"{{$randomEmail}}\",\n  \"telefono\": \"+56911111111\",\n  \"tipoDocumento\": \"RUT\",\n  \"numeroDocumento\": \"{{$randomBankAccount}}-1\",\n  \"genero\": \"Femenino\",\n  \"lugarNacimiento\": \"Santiago\",\n  \"fechaNacimiento\": \"1995-04-12\",\n  \"direccion\": \"Av. Siempre Viva 123\",\n  \"codigoPostal\": \"8320000\",\n  \"pais\": \"Chile\",\n  \"localizacion\": \"Región Metropolitana\",\n  \"disponibilidadDesde\": \"2026-11-01\",\n  \"disponibilidadHasta\": \"2026-12-31\",\n  \"adjuntos\": [\n    { \"extension\": \"pdf\", \"nombreArchivo\": \"cv.pdf\" }\n  ],\n  \"comentarios\": [\n    { \"usuarioId\": 5, \"tipoComentario\": \"ENTREVISTA\", \"textoComentario\": \"Disponible para entrevista.\" }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear candidato con body vacio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N06 - Status  400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N06 - el body es un objeto JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N06 - el body contiene explicacion del error\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.errores).to.include(\"email: El email es obligatorio\");",
+                  "    pm.expect(jsonData.errores).to.include(\"apellidos: Los apellidos son obligatorios\");",
+                  "    pm.expect(jsonData.errores).to.include(\"nombre: El nombre es obligatorio\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N06 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar candidato con Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N16 - Status 404 Not Found\", function () {\n    pm.response.to.have.status(404);\n});\n\n\npm.test(\"TC-N16 - El body contiene mensaje de error\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"detail\");\n    pm.expect(tieneError).to.be.true;\n});\n\npm.test(\"TC-N16 - Tiempo de respuesta menor a 1500ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(1500);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Test\",\n  \"apellidos\": \"Inexistente\",\n  \"email\": \"test.inexistente@example.com\",\n  \"telefono\": \"+56900000000\",\n  \"tipoDocumento\": \"RUT\",\n  \"numeroDocumento\": \"00000000-0\",\n  \"genero\": \"Masculino\",\n  \"lugarNacimiento\": \"Santiago\",\n  \"fechaNacimiento\": \"1990-01-01\",\n  \"direccion\": \"Calle Falsa 123\",\n  \"codigoPostal\": \"0000000\",\n  \"pais\": \"Chile\",\n  \"localizacion\": \"Región Metropolitana\",\n  \"disponibilidadDesde\": \"2026-12-01\",\n  \"disponibilidadHasta\": \"2027-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/999999",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "actualizar candidato con datos duplicados de otro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N04 - Status 409 Conflict\", function () {\n    pm.response.to.have.status(409);\n});\npm.test(\"TC-N04 - el body es un objeto JSON\", function () {\n    pm.response.to.be.json;\n});\npm.test(\"TC-N04 - el body contiene explicacion del error\", function () {\n    pm.expect(pm.response.text()).to.include(\"Ya existe un candidato con el email:\");\n});\npm.test(\"TC-N04 - Tiempo de respuesta menor a 1500ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(1500);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Fernando\",\n  \"apellidos\": \"Perez\",\n  \"email\": \"Fernando.post@example.com\",\n  \"telefono\": \"+56911111111\",\n  \"tipoDocumento\": \"RUT\",\n  \"numeroDocumento\": \"11111111-1\",\n  \"genero\": \"Masculino\",\n  \"lugarNacimiento\": \"Santiago\",\n  \"fechaNacimiento\": \"1995-04-12\",\n  \"direccion\": \"Av. Siempre Viva 123\",\n  \"codigoPostal\": \"8320000\",\n  \"pais\": \"Chile\",\n  \"localizacion\": \"Región Metropolitana\",\n  \"disponibilidadDesde\": \"2026-11-01\",\n  \"disponibilidadHasta\": \"2026-12-31\",\n  \"adjuntos\": [\n    { \"extension\": \"pdf\", \"nombreArchivo\": \"cv-fern.pdf\" }\n  ],\n  \"comentarios\": [\n    { \"usuarioId\": 5, \"tipoComentario\": \"ENTREVISTA\", \"textoComentario\": \"Disponible para entrevista.\" }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/{{candidatoId}}",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "{{candidatoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar candidato",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-017 - Status 200 OK\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"TC-017 - Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\npm.test(\"TC-017 - El body contiene el candidato actualizado con ID\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    pm.expect(json).to.have.property(\"id\");\n});\n\npm.test(\"TC-017 - El ID del candidato actualizado coincide con candidatoId\", function () {\n    const json = pm.response.json();\n    pm.expect(String(json.id)).to.equal(String(pm.collectionVariables.get(\"candidatoId\")));\n});\n\npm.test(\"TC-017 - Tiempo de respuesta menor a 1500ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(1500);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"{{$randomFirstName}}\",\n  \"apellidos\": \"{{$randomLastName}}\",\n  \"email\": \"{{$randomEmail}}\",\n  \"telefono\": \"+56922222222\",\n  \"tipoDocumento\": \"RUT\",\n  \"numeroDocumento\": \"{{$randomBankAccount}}-2\",\n  \"genero\": \"Masculino\",\n  \"lugarNacimiento\": \"Valparaíso\",\n  \"fechaNacimiento\": \"1990-06-15\",\n  \"direccion\": \"Calle Nueva 456\",\n  \"codigoPostal\": \"2340000\",\n  \"pais\": \"Chile\",\n  \"localizacion\": \"Región de Valparaíso\",\n  \"disponibilidadDesde\": \"2026-12-01\",\n  \"disponibilidadHasta\": \"2027-03-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/{{candidatoId}}",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "{{candidatoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar candidato",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-006 - Status 200 o 204 \", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-006 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/{{candidatoId}}",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "{{candidatoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar candidato con Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"TC-N05 - Status 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"TC-N05 - el body contiene explicacion del error\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"Candidato no encontrado: 9999\");",
+                  "});",
+                  "pm.test(\"TC-N05 - contentido de la respuesta es un objeto JSON\", function () {",
+                  "    pm.expect(pm.response.json()).to.be.an('object');",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N05 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{candidatosUrl}}/api/v1/candidatos/9999",
+              "host": [
+                "{{candidatosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "candidatos",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Comentarios",
+      "item": [
+        {
+          "name": "Listar comentarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-007 - Status 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-007 - Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-007 - El body es un array\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const lista = Array.isArray(json) ? json : json.content;",
+                  "    pm.expect(lista).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-007 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear comentario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-010 - Status 201 Created\", function () {\n    pm.response.to.have.status(201);\n});\n\npm.test(\"TC-010 - Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\npm.test(\"TC-010 - El body contiene el comentario creado con ID\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    pm.expect(json).to.have.property(\"id\");\n});\n\npm.test(\"TC-010 - Guardar comentarioId en variable de colección\", function () {\n    const json = pm.response.json();\n    pm.expect(json.id).to.exist;\n    pm.collectionVariables.set(\"comentarioId\", json.id);\n    console.log(\"comentarioId guardado:\", json.id);\n});\n\npm.test(\"TC-010 - Tiempo de respuesta menor a 1500ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(1500);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n        \n        \"usuarioId\": 5,\n        \"candidatoId\": 12,\n        \"tipoComentario\": \"ENTREVISTA\",\n        \"fechaComentario\": \"2026-10-26T14:44:50.171669\",\n        \"textoComentario\": \"Disponible para entrevista.\"\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar comentarios por candidato",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-009 - Status 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-009 - Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-009 - El body es un array (puede estar vacío)\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const lista = Array.isArray(json) ? json : json.content;",
+                  "    pm.expect(lista).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-009 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios/candidato/{{candidatoId}}",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios",
+                "candidato",
+                "{{candidatoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar comentario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-008 - Status 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-008 - Content-Type es application/json\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\", \"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-008 - El body contiene un objeto comentario con ID\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"id\");",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"TC-008 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios/1",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar comentario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-018 - Status 200 OK\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"TC-018 - Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\npm.test(\"TC-018 - El body contiene el comentario actualizado con ID\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    pm.expect(json).to.have.property(\"id\");\n});\n\npm.test(\"TC-018 - El ID del comentario actualizado coincide con comentarioId\", function () {\n    const json = pm.response.json();\n    pm.expect(String(json.id)).to.equal(String(pm.collectionVariables.get(\"comentarioId\")));\n});\n\npm.test(\"TC-018 - Tiempo de respuesta menor a 1500ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(1500);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 5,\n  \"candidatoId\": 12,\n  \"tipoComentario\": \"SEGUIMIENTO\",\n  \"fechaComentario\": \"2026-11-26T19:00:00.000000\",\n  \"textoComentario\": \"Comentario actualizado en prueba PUT.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios/{{comentarioId}}",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios",
+                "{{comentarioId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar comentario con Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N17 - Status 404 Not Found\", function () {\n    pm.response.to.have.status(404);\n});\n\n\npm.test(\"TC-N17 - El body contiene mensaje de error\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"detail\");\n    pm.expect(tieneError).to.be.true;\n});\n\npm.test(\"TC-N17 - Tiempo de respuesta menor a 1500ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(1500);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 5,\n  \"candidatoId\": 1,\n  \"tipoComentario\": \"SEGUIMIENTO\",\n  \"fechaComentario\": \"2026-11-26T19:00:00.000000\",\n  \"textoComentario\": \"Intento de actualización sobre comentario inexistente.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios/999999",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar comentario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-011 - Status 200 o 204 al eliminar\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([200, 204]);\n});\n\npm.test(\"TC-011 - Respuesta vacía o JSON vacío al eliminar\", function () {\n    pm.expect(pm.response.text()).to.be.empty;\n});\n\npm.test(\"TC-011 - Tiempo de respuesta menor a 3000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(3000);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios/{{comentarioId}}",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios",
+                "{{comentarioId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar comentario con Id inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N07 - Status 500\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([500, 404]);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N07 - El body contiene mensaje de error\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an(\"object\");",
+                  "    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"detail\");",
+                  "    pm.expect(tieneError).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N07 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios/abc",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios",
+                "abc"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{comentariosUrl}}/api/v1/comentarios/abc-invalido\""
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar comentario con Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N08 - Status 404 con ID inexistente\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"TC-N08 - El body contiene mensaje de error\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an(\"object\");",
+                  "    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"detail\");",
+                  "    pm.expect(tieneError).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N08 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios/999999",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios",
+                "999999"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{comentariosUrl}}/api/v1/comentarios/999999\""
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar comentario con Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N09 - Status 404 al eliminar comentario inexistente\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N09 - El body contiene mensaje de error\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an(\"object\");",
+                  "    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"detail\");",
+                  "    pm.expect(tieneError).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N09 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios/999999",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios",
+                "999999"
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE \"{{comentariosUrl}}/api/v1/comentarios/999999\""
+          },
+          "response": []
+        },
+        {
+          "name": "Crear comentario con body vacío",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N10 - Status 400 con body vacío\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N10 - El body contiene mensaje de error\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an(\"object\");",
+                  "    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"errors\") || json.hasOwnProperty(\"detail\");",
+                  "    pm.expect(tieneError).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N10 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{comentariosUrl}}/api/v1/comentarios",
+              "host": [
+                "{{comentariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comentarios"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"{{comentariosUrl}}/api/v1/comentarios\" -H \"Content-Type: application/json\" -d \"{}\""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Adjuntos",
+      "item": [
+        {
+          "name": "Listar adjuntos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-012 - Status 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-012 - Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-012 - El body es un array\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const lista = Array.isArray(json) ? json : json.content;",
+                  "    pm.expect(lista).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-012 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar adjuntos por candidato",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-014 - Status 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-014 - Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-014 - El body es un array (puede estar vacío)\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const lista = Array.isArray(json) ? json : json.content;",
+                  "    pm.expect(lista).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-014 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos/candidato/{{candidatoId}}",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos",
+                "candidato",
+                "{{candidatoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear adjunto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-015 - Status 201 Created\", function () {\n    pm.response.to.have.status(201);\n});\n\npm.test(\"TC-015 - Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\npm.test(\"TC-015 - El body contiene el adjunto creado con ID\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    pm.expect(json).to.have.property(\"id\");\n});\n\npm.test(\"TC-015 - Guardar adjuntoId en variable de colección\", function () {\n    const json = pm.response.json();\n    pm.expect(json.id).to.exist;\n    pm.collectionVariables.set(\"adjuntoId\", json.id);\n    console.log(\"adjuntoId guardado:\", json.id);\n});\n\npm.test(\"TC-015 - Tiempo de respuesta menor a 3000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(3000);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidatoId\": 1,\n  \"extension\": \"pdf\",\n  \"nombreArchivo\": \"certificado.pdf\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar adjunto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-013 - Status 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-013 - Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-013 - El body contiene un objeto adjunto con ID\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an(\"object\");",
+                  "    pm.expect(json).to.have.property(\"id\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-013 - El ID del adjunto coincide con adjuntoId\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const adjuntoId = pm.collectionVariables.get(\"adjuntoId\");",
+                  "    pm.expect(String(json.id)).to.eql(String(adjuntoId));",
+                  "});",
+                  "",
+                  "pm.test(\"TC-013 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos/{{adjuntoId}}",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos",
+                "{{adjuntoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar adjunto con Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N18 - Status 404 Not Found\", function () {\n    pm.response.to.have.status(404);\n});\n\n\npm.test(\"TC-N18 - El body contiene mensaje de error\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"detail\");\n    pm.expect(tieneError).to.be.true;\n});\n\npm.test(\"TC-N18 - Tiempo de respuesta menor a 3000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(3000);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidatoId\": 1,\n  \"extension\": \"pdf\",\n  \"nombreArchivo\": \"archivo-inexistente.pdf\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos/999999",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar adjunto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-019 - Status 200 OK\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"TC-019 - Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\npm.test(\"TC-019 - El body contiene el adjunto actualizado con ID\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    pm.expect(json).to.have.property(\"id\");\n});\n\npm.test(\"TC-019 - El ID del adjunto actualizado coincide con adjuntoId\", function () {\n    const json = pm.response.json();\n    pm.expect(String(json.id)).to.equal(String(pm.collectionVariables.get(\"adjuntoId\")));\n});\n\npm.test(\"TC-019 - Tiempo de respuesta menor a 3000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(3000);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidatoId\": 1,\n  \"extension\": \"docx\",\n  \"nombreArchivo\": \"cv-actualizado.docx\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos/{{adjuntoId}}",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos",
+                "{{adjuntoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar adjunto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-016 - Status 200 o 204 al eliminar\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+                  "});",
+                  "pm.test(\"TC-016 - Respuesta vacía o sin contenido\", function () {",
+                  "    pm.expect(pm.response.text()).to.be.empty;",
+                  "});",
+                  "pm.test(\"TC-016 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos/{{adjuntoId}}",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos",
+                "{{adjuntoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar adjunto con Id inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N11 - Status 500 con ID inválido\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([500, 404]);\n});\n\n\npm.test(\"TC-N11 - El body contiene mensaje de error\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"detail\");\n    pm.expect(tieneError).to.be.true;\n});\n\npm.test(\"TC-N11 - Tiempo de respuesta menor a 3000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(3000);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos/abc-invalido",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos",
+                "abc-invalido"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{adjuntosUrl}}/api/v1/adjuntos/abc-invalido\""
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar adjunto con Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N12 - Status 404 con ID inexistente\", function () {\n    pm.response.to.have.status(404);\n});\n\n\npm.test(\"TC-N12 - El body contiene mensaje de error\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"detail\");\n    pm.expect(tieneError).to.be.true;\n});\n\npm.test(\"TC-N12 - Tiempo de respuesta menor a 3000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(3000);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos/999999",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos",
+                "999999"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{adjuntosUrl}}/api/v1/adjuntos/999999\""
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar adjunto con Id inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N13 - Status 404 al eliminar adjunto inexistente\", function () {\n    pm.response.to.have.status(404);\n});\n\npm.test(\"TC-N13 - El body contiene mensaje de error\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.be.an(\"object\");\n    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"detail\");\n    pm.expect(tieneError).to.be.true;\n});\n\npm.test(\"TC-N13 - Tiempo de respuesta menor a 3000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(3000);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos/999999",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos",
+                "999999"
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE \"{{adjuntosUrl}}/api/v1/adjuntos/999999\""
+          },
+          "response": []
+        },
+        {
+          "name": "Crear adjunto con body vacío",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-N14 - Status 400 con body vacío\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"TC-N14 - El body contiene mensaje de validación\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an(\"object\");",
+                  "    const tieneError = json.hasOwnProperty(\"message\") || json.hasOwnProperty(\"error\") || json.hasOwnProperty(\"errors\") || json.hasOwnProperty(\"detail\");",
+                  "    pm.expect(tieneError).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-N14 - Tiempo de respuesta menor a 1500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{adjuntosUrl}}/api/v1/adjuntos",
+              "host": [
+                "{{adjuntosUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "adjuntos"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"{{adjuntosUrl}}/api/v1/adjuntos\" -H \"Content-Type: application/json\" -d \"{}\""
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "candidatosUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "adjuntosUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "comentariosUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "candidatoId",
+      "value": "1"
+    },
+    {
+      "key": "adjuntoId",
+      "value": "1"
+    },
+    {
+      "key": "comentarioId",
+      "value": "1"
+    }
+  ]
+}
