@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recomendaciones para los servicios API a partir de los casos ejecutados.">
+  <title>recomendaciones al desarrollador (API) | Evaluación QA · Semana 4</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">Evaluación QA · Semana 4</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegación"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Menú de secciones</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="plan-pruebas.html">Plan de Pruebas API</a></li>
+              <li><a class="dropdown-item" href="casos-prueba.html">Casos de Prueba API</a></li>
+              <li><a class="dropdown-item" href="conclusion-ejecucion.html">Conclusión Test API</a></li>
+              <li><a class="dropdown-item active" aria-current="page" href="recomendaciones-desarrollador.html">recomendaciones al desarrollador (API)</a></li>
+              <li><a class="dropdown-item" href="formato-plan-pruebas-web.html">Plan de pruebas web</a></li>
+              <li><a class="dropdown-item" href="casos-prueba-web.html">Casos de Prueba web</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Inicio</a></li><li class="breadcrumb-item active" aria-current="page">recomendaciones al desarrollador (API)</li></ol></nav>
+    <header class="page-heading mb-4">
+      <p class="text-primary fw-semibold mb-1">Mejora continua · API</p>
+      <h1 class="display-6 fw-bold">recomendaciones al desarrollador (API)</h1>
+      <p class="lead text-secondary">Acciones derivadas de la ejecución documentada. Las recomendaciones de seguridad y CI requieren validación adicional en el entorno de despliegue.</p>
+    </header>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <article class="content-card bg-white p-4 p-lg-5">
+          <h2 class="h4">Prioridad alta: validar identificadores</h2>
+          <p>En los casos TC-N01, TC-N08 y TC-N12, los identificadores malformados produjeron HTTP 500. Validar formato y tipo en el límite de la API, devolver HTTP 400 con un mensaje estable y seguro, y evitar respuestas que revelen excepciones internas.</p>
+          
+
+          <h2 class="h4 mt-4">Autenticación y autorización</h2>
+          <p>La colección revisada no declara autenticación y estos casos no comprueban identidad ni permisos. Confirmar los requisitos del producto; si los recursos no son públicos, proteger rutas con autenticación y autorización por operación/recurso, y agregar pruebas para solicitudes sin credenciales, credenciales inválidas y acceso no permitido. No considerar este aspecto aprobado por la ejecución actual.</p>
+
+          <h2 class="h4 mt-4">Puertos y ejecución en Jenkins</h2>
+          <p>La colección usa servicios locales en los puertos 8081 (candidatos), 8082 (adjuntos) y 8083 (comentarios). Parametrizar las URLs por entorno y evitar depender de puertos compartidos/fijos en ejecuciones paralelas.</p>
+
+          <h2 class="h4 mt-4">Contratos y cobertura</h2>
+          <ul class="mb-0">
+            <li>Mantener respuestas de error coherentes: 400 para entrada inválida, 404 para recurso inexistente y errores 5xx solo para fallos inesperados.</li>
+            <li>Documentar esquemas, campos obligatorios y códigos HTTP en un contrato OpenAPI y mantener alineadas las pruebas de contrato.</li>
+            <li>Complementar la batería actual con seguridad, concurrencia, rendimiento e integración de acuerdo con el riesgo y los requisitos.</li>
+            
+          </ul>
+        </article>
+      </div>
+      <aside class="col-lg-4">
+        <div class="content-card bg-white p-4">
+          <h2 class="h5">Datos observados</h2>
+          <ul>
+            <li>35 casos marcados aprobados; 140/140 aserciones Postman.</li>
+            <li>3 respuestas HTTP 500 ante IDs malformados.</li>
+            <li>URLs locales en puertos 8081, 8082 y 8083.</li>
+            <li>Autenticación y performance no fueron validados en esta ejecución.</li>
+          </ul>
+          
+        </div>
+      </aside>
+    </div>
+
+    <nav class="section-navigation mt-4" aria-label="Navegación de secciones">
+      <a class="btn btn-outline-primary" href="conclusion-ejecucion.html">← Conclusión Test API</a>
+      <a class="btn btn-primary" href="formato-plan-pruebas-web.html">Siguiente: Plan de pruebas web →</a>
+    </nav>
+  </main>
+  <footer class="container py-4 border-top"><p class="mb-0 small">Recomendaciones trazadas a los resultados de <code>docs/casosDePrueba.md</code>.</p></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

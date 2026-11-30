@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formato de caso de prueba Gherkin y escenarios sugeridos para la aplicación web.">
+  <title>Casos de Prueba web | Evaluación QA · Semana 4</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">Evaluación QA · Semana 4</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegación"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Menú de secciones</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="plan-pruebas.html">Plan de Pruebas API</a></li>
+              <li><a class="dropdown-item" href="casos-prueba.html">Casos de Prueba API</a></li>
+              <li><a class="dropdown-item" href="conclusion-ejecucion.html">Conclusión Test API</a></li>
+              <li><a class="dropdown-item" href="recomendaciones-desarrollador.html">recomendaciones al desarrollador (API)</a></li>
+              <li><a class="dropdown-item" href="formato-plan-pruebas-web.html">Plan de pruebas web</a></li>
+              <li><a class="dropdown-item active" aria-current="page" href="casos-prueba-web.html">Casos de Prueba web</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Inicio</a></li><li class="breadcrumb-item active" aria-current="page">Casos de Prueba web</li></ol></nav>
+    <header class="page-heading mb-4">
+      <p class="text-primary fw-semibold mb-1">Escenarios sugeridos · Automatización web</p>
+      <h1 class="display-6 fw-bold">Casos de Prueba web</h1>
+      <p class="lead text-secondary">Modelo reutilizable con una sección Gherkin y casos iniciales para <code>http://localhost:4200/inicio</code>. Ajustar textos y controles al producto real antes de ejecutar.</p>
+    </header>
+
+    <section class="content-card bg-white p-4 p-lg-5 mb-4" aria-labelledby="template-title">
+      <h2 id="template-title" class="h4">Formato modelo de caso de prueba web</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <tbody>
+            <tr><th scope="row">ID / título</th><td>[WEB-XXX · Nombre breve]</td></tr>
+            <tr><th scope="row">Requisito / página</th><td>[Referencia y URL/función]</td></tr>
+            <tr><th scope="row">Prioridad / tipo</th><td>[Alta, media, baja · funcional, navegación, responsive, accesibilidad]</td></tr>
+            <tr><th scope="row">Precondiciones</th><td>[Aplicación disponible, estado inicial, datos requeridos]</td></tr>
+            <tr><th scope="row">Datos de prueba</th><td>[Valores no sensibles / navegador / viewport]</td></tr>
+            <tr><th scope="row">Pasos</th><td>[Acciones reproducibles numeradas]</td></tr>
+            <tr><th scope="row">Resultado esperado</th><td>[Comportamiento observable y verificable]</td></tr>
+            <tr><th scope="row">Resultado real / estado</th><td>[Observación · Pendiente / Aprobado / Fallido / Bloqueado / No aplica]</td></tr>
+            <tr><th scope="row">Evidencia / defecto</th><td>[Captura, log, navegador y vínculo/ID del defecto]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="h5">Gherkin</h3>
+      <p>Registrar el escenario en lenguaje de negocio, con condición inicial, acción y resultado observable. Evitar selectores o detalles de implementación en los steps.</p>
+      <pre><code>Feature: [Nombre de la funcionalidad]
+  Como [tipo de usuario]
+  Quiero [acción o capacidad]
+  Para [beneficio esperado]
+
+  Scenario: [Comportamiento verificable]
+    Given [contexto inicial]
+    When [acción del usuario]
+    Then [resultado esperado]
+    And [validación adicional]</code></pre>
+    </section>
+
+    <section class="content-card bg-white p-4 p-lg-5" aria-labelledby="suggested-title">
+      <h2 id="suggested-title" class="h4">Casos de prueba definidos</h2>
+      <p>Se incluyen los 21 escenarios de <code>docs/casosDePrueba-web.md</code>. Todos están pendientes de ejecución. Las credenciales deben proporcionarse mediante variables de entorno y no guardarse en el código ni en los reportes.</p>
+      <div class="alert alert-warning" role="status">Estos casos describen el comportamiento esperado; no constituyen evidencia de que las pruebas hayan sido ejecutadas.</div>
+
+      <h3 class="h5 mt-4">Inicio de sesión administrativo</h3>
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-LOGIN-001</span> Iniciar sesión con credenciales válidas</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el usuario está en el formulario de inicio de sesión; <code>E2E_USERNAME</code> y <code>E2E_PASSWORD</code> contienen credenciales válidas.</p>
+          <p><strong>Datos de prueba:</strong> credenciales configuradas para la ejecución (no exponerlas en el documento).</p>
+          <p><strong>Resultado esperado:</strong> el usuario se autentica y se muestra el panel administrativo.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el usuario está en el formulario de inicio de sesión
+Cuando ingresa las credenciales configuradas
+Y envía el formulario de inicio de sesión
+Entonces accede al panel administrativo</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-LOGIN-002</span> Iniciar sesión con credenciales vacías</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el usuario está en el formulario de inicio de sesión.</p>
+          <p><strong>Datos de prueba:</strong> usuario y contraseña vacíos.</p>
+          <p><strong>Resultado esperado:</strong> el formulario no permite enviar credenciales vacías.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el usuario está en el formulario de inicio de sesión
+Entonces el formulario de inicio de sesión permanece deshabilitado</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-LOGIN-003</span> Iniciar sesión con una contraseña incorrecta</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el usuario está en el formulario de inicio de sesión.</p>
+          <p><strong>Datos de prueba:</strong> usuario <code>admin</code>; contraseña incorrecta.</p>
+          <p><strong>Resultado esperado:</strong> se rechaza el acceso y se muestra un error de credenciales incorrectas.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el usuario está en el formulario de inicio de sesión
+Cuando ingresa usuario "admin" y una contraseña incorrecta
+Y envía el formulario de inicio de sesión
+Entonces se muestra el error de credenciales incorrectas</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-LOGIN-004</span> Iniciar sesión con un usuario incorrecto</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el usuario está en el formulario de inicio de sesión.</p>
+          <p><strong>Datos de prueba:</strong> usuario incorrecto; contraseña configurada para la ejecución.</p>
+          <p><strong>Resultado esperado:</strong> se rechaza el acceso y se muestra un error de credenciales incorrectas.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el usuario está en el formulario de inicio de sesión
+Cuando ingresa un usuario incorrecto y la contraseña configurada
+Y envía el formulario de inicio de sesión
+Entonces se muestra el error de credenciales incorrectas</code></pre>
+        </div>
+      </details>
+
+      <h3 class="h5 mt-4">Administración de candidatos</h3>
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-CAND-001</span> Crear un candidato con todos sus datos</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario de creación de candidato.</p>
+          <p><strong>Datos de prueba:</strong> nombre Candidato E2E; apellidos Prueba automatizada; email <code>e2e@example.com</code>; teléfono <code>+56912345678</code>; documento DNI <code>123456-{unique}</code>; género No especificado; nacimiento Santiago, <code>1990-01-15</code>; dirección Calle de prueba 123; código postal <code>8320000</code>; país Chile; localización Santiago; disponibilidad <code>2027-01-01</code> a <code>2028-01-01</code>.</p>
+          <p><strong>Resultado esperado:</strong> el candidato se crea correctamente y el formulario se cierra.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de candidato
+Cuando completa los campos del candidato con los datos de prueba
+Y guarda el candidato
+Entonces el candidato se crea correctamente</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-CAND-002</span> Inscribir candidato sin un campo obligatorio</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario de creación de candidato.</p>
+          <p><strong>Datos de prueba:</strong> nombre Candidato incompleto; apellidos Prueba; omitir los demás campos obligatorios.</p>
+          <p><strong>Resultado esperado:</strong> se rechaza el candidato y se informa que faltan campos obligatorios.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de candidato
+Cuando completa solo los campos "Nombre: Candidato incompleto" y "Apellidos: Prueba"
+Y guarda el candidato
+Entonces el candidato se rechaza con el mensaje "obligatorios"</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-CAND-003</span> Inscribir candidato con todos los campos vacíos</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario de creación de candidato.</p>
+          <p><strong>Datos de prueba:</strong> todos los campos vacíos.</p>
+          <p><strong>Resultado esperado:</strong> se rechaza el candidato y se informa que faltan campos obligatorios.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de candidato
+Cuando guarda el candidato sin completar campos
+Entonces el candidato se rechaza con el mensaje "obligatorios"</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-CAND-004</span> Inscribir candidato con correo ya existente</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario; ya existe un candidato con el correo indicado.</p>
+          <p><strong>Datos de prueba:</strong> nombre Candidato duplicado; apellidos Prueba; email <code>ana.perez@example.com</code>; número de documento único <code>12456-{unique}</code>.</p>
+          <p><strong>Resultado esperado:</strong> se rechaza el candidato y se informa que el correo ya existe.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de candidato
+Cuando completa los campos con el correo "ana.perez@example.com" y un documento único
+Y guarda el candidato
+Entonces el candidato se rechaza con el mensaje "Ya existe un candidato con el email"</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-CAND-005</span> Inscribir candidato con número de documento existente</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario; ya existe un candidato con el número de documento indicado.</p>
+          <p><strong>Datos de prueba:</strong> nombre Candidato duplicado; apellidos Prueba; email único <code>e2e-{unique}@example.com</code>; número de documento <code>11111111-1</code>.</p>
+          <p><strong>Resultado esperado:</strong> se rechaza el candidato y se informa que el número de documento ya existe.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de candidato
+Cuando completa los campos con un email único y el documento "11111111-1"
+Y guarda el candidato
+Entonces el candidato se rechaza con el mensaje "Ya existe un candidato con el número de documento"</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-CAND-006</span> Editar un candidato existente</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador inició sesión y existe un candidato de prueba identificado por un email único.</p>
+          <p><strong>Datos de prueba:</strong> cambiar el email a <code>actualizado-{unique}@example.com</code> y el teléfono a <code>+56911112222</code>.</p>
+          <p><strong>Resultado esperado:</strong> los cambios se guardan y la lista o vista del candidato muestra el nuevo email y teléfono.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre la lista de candidatos
+Y existe un candidato de prueba identificado por un email único
+Cuando selecciona editar ese candidato
+Y cambia el email a "actualizado-{unique}@example.com" y el teléfono a "+56911112222"
+Y guarda los cambios
+Entonces se muestran los datos actualizados del candidato</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-CAND-007</span> Eliminar un candidato existente</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador inició sesión y existe un candidato de prueba creado para esta prueba, identificado por un email único.</p>
+          <p><strong>Datos de prueba:</strong> email único del candidato que se eliminará.</p>
+          <p><strong>Resultado esperado:</strong> se elimina el candidato seleccionado y deja de aparecer en la lista.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre la lista de candidatos
+Y existe un candidato de prueba identificado por un email único
+Cuando selecciona eliminar ese candidato
+Y confirma la eliminación
+Entonces el candidato deja de aparecer en la lista</code></pre>
+        </div>
+      </details>
+
+      <h3 class="h5 mt-4">Administración de adjuntos</h3>
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-ADJ-001</span> Crear un adjunto con todos sus datos</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario de creación de adjunto y existe el candidato con ID <code>1</code>.</p>
+          <p><strong>Datos de prueba:</strong> candidato ID <code>1</code>; extensión <code>pdf</code>; nombre de archivo <code>e2e-{unique}.pdf</code>.</p>
+          <p><strong>Resultado esperado:</strong> el adjunto se crea correctamente.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de adjunto
+Cuando completa los campos con candidato "1", extensión "pdf" y nombre "e2e-{unique}.pdf"
+Y guarda el adjunto
+Entonces el adjunto se crea correctamente</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-ADJ-002</span> Crear adjunto sin un campo obligatorio</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario de creación de adjunto.</p>
+          <p><strong>Datos de prueba:</strong> candidato ID <code>1</code>; extensión <code>pdf</code>; omitir el nombre del archivo.</p>
+          <p><strong>Resultado esperado:</strong> se rechaza el adjunto y se informa que faltan campos obligatorios.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de adjunto
+Cuando completa el candidato "1" y la extensión "pdf" sin nombre de archivo
+Y guarda el adjunto
+Entonces el adjunto se rechaza con el mensaje "obligatorios"</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-ADJ-003</span> Crear adjunto con todos los campos vacíos</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario de creación de adjunto.</p>
+          <p><strong>Datos de prueba:</strong> todos los campos vacíos.</p>
+          <p><strong>Resultado esperado:</strong> se rechaza el adjunto y se informa que faltan campos obligatorios.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de adjunto
+Cuando guarda el adjunto sin completar campos
+Entonces el adjunto se rechaza con el mensaje "obligatorios"</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-ADJ-004</span> Editar un adjunto existente</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador inició sesión y existe un adjunto de prueba identificado por un nombre de archivo único.</p>
+          <p><strong>Datos de prueba:</strong> candidato ID <code>1</code>; extensión <code>pdf</code>; cambiar el nombre a <code>actualizado-{unique}.pdf</code>.</p>
+          <p><strong>Resultado esperado:</strong> el nombre actualizado se guarda y se muestra en la lista o vista del adjunto.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre la lista de adjuntos
+Y existe un adjunto de prueba identificado por un nombre de archivo único
+Cuando selecciona editar ese adjunto
+Y cambia el nombre del archivo a "actualizado-{unique}.pdf"
+Y guarda los cambios
+Entonces se muestran los datos actualizados del adjunto</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-ADJ-005</span> Eliminar un adjunto existente</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador inició sesión y existe un adjunto creado para esta prueba, identificado por un nombre único.</p>
+          <p><strong>Datos de prueba:</strong> nombre único del archivo adjunto que se eliminará.</p>
+          <p><strong>Resultado esperado:</strong> se elimina el adjunto seleccionado y deja de aparecer en la lista.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre la lista de adjuntos
+Y existe un adjunto de prueba identificado por un nombre de archivo único
+Cuando selecciona eliminar ese adjunto
+Y confirma la eliminación
+Entonces el adjunto deja de aparecer en la lista</code></pre>
+        </div>
+      </details>
+
+      <h3 class="h5 mt-4">Administración de comentarios</h3>
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-COM-001</span> Crear un comentario con todos sus datos</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario de creación de comentario; existen candidato y usuario con ID <code>1</code>.</p>
+          <p><strong>Datos de prueba:</strong> candidato ID <code>1</code>; usuario ID <code>1</code>; tipo <code>E2E-{unique}</code>; texto <code>Comentario de prueba E2E</code>.</p>
+          <p><strong>Resultado esperado:</strong> el comentario se crea correctamente.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de comentario
+Cuando completa candidato "1", usuario "1", tipo "E2E-{unique}" y texto "Comentario de prueba E2E"
+Y guarda el comentario
+Entonces el comentario se crea correctamente</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-COM-002</span> Crear comentario sin un campo obligatorio</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario de creación de comentario.</p>
+          <p><strong>Datos de prueba:</strong> candidato ID <code>1</code>; usuario ID <code>1</code>; tipo <code>ENTREVISTA</code>; omitir el texto del comentario.</p>
+          <p><strong>Resultado esperado:</strong> se rechaza el comentario y se informa que faltan campos obligatorios.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de comentario
+Cuando completa candidato "1", usuario "1" y tipo "ENTREVISTA" sin texto
+Y guarda el comentario
+Entonces el comentario se rechaza con el mensaje "obligatorios"</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-COM-003</span> Crear comentario con todos los campos vacíos</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador puede abrir el formulario de creación de comentario.</p>
+          <p><strong>Datos de prueba:</strong> todos los campos vacíos.</p>
+          <p><strong>Resultado esperado:</strong> se rechaza el comentario y se informa que faltan campos obligatorios.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre el formulario de creación de comentario
+Cuando guarda el comentario sin completar campos
+Entonces el comentario se rechaza con el mensaje "obligatorios"</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-COM-004</span> Editar un comentario existente</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador inició sesión y existe un comentario de prueba identificado por su texto único.</p>
+          <p><strong>Datos de prueba:</strong> candidato ID <code>1</code>; usuario ID <code>1</code>; tipo <code>ENTREVISTA</code>; nuevo texto <code>Comentario actualizado {unique}</code>.</p>
+          <p><strong>Resultado esperado:</strong> el texto nuevo se guarda y aparece en la lista o vista del comentario.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre la lista de comentarios
+Y existe un comentario de prueba identificado por un texto único
+Cuando selecciona editar ese comentario
+Y cambia el texto a "Comentario actualizado {unique}"
+Y guarda los cambios
+Entonces se muestra el texto actualizado del comentario</code></pre>
+        </div>
+      </details>
+
+      <details class="case-entry mb-3">
+        <summary><span class="badge text-bg-primary">WEB-COM-005</span> Eliminar un comentario existente</summary>
+        <div class="case-body">
+          <p><strong>Precondiciones:</strong> el administrador inició sesión y existe un comentario de prueba creado para esta prueba, identificado por su texto único.</p>
+          <p><strong>Datos de prueba:</strong> texto único del comentario que se eliminará.</p>
+          <p><strong>Resultado esperado:</strong> se elimina el comentario y deja de aparecer en la lista.</p>
+          <p><strong>Resultado real / estado:</strong> Pendiente.</p>
+          <h4 class="h6">Gherkin</h4>
+          <pre><code>Dado que el administrador abre la lista de comentarios
+Y existe un comentario de prueba identificado por un texto único
+Cuando selecciona eliminar ese comentario
+Y confirma la eliminación
+Entonces el comentario deja de aparecer en la lista</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <nav class="section-navigation mt-4" aria-label="Navegación de secciones">
+      <a class="btn btn-outline-primary" href="formato-plan-pruebas-web.html">← Plan de pruebas web</a>
+      <a class="btn btn-primary" href="../index.html">Volver al inicio</a>
+    </nav>
+  </main>
+  <footer class="container py-4 border-top"><p class="mb-0 small">Todos los casos web se encuentran pendientes de ejecución.</p></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

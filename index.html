@@ -19,11 +19,12 @@
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Menú de secciones</a>
             <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="pages/plan-pruebas.html">Plan de pruebas web</a></li>
-              <li><a class="dropdown-item" href="pages/formato-plan-pruebas-web.html">Formato del plan web</a></li>
-              <li><a class="dropdown-item" href="pages/casos-prueba.html">Casos de prueba</a></li>
-              <li><a class="dropdown-item" href="pages/conclusion-ejecucion.html">Conclusión de ejecución</a></li>
-              <li><a class="dropdown-item" href="pages/recomendaciones-desarrollador.html">Recomendaciones al desarrollador</a></li>
+              <li><a class="dropdown-item" href="pages/plan-pruebas.html">Plan de Pruebas API</a></li>
+              <li><a class="dropdown-item" href="pages/casos-prueba.html">Casos de Prueba API</a></li>
+              <li><a class="dropdown-item" href="pages/conclusion-ejecucion.html">Conclusión Test API</a></li>
+              <li><a class="dropdown-item" href="pages/recomendaciones-desarrollador.html">recomendaciones al desarrollador (API)</a></li>
+              <li><a class="dropdown-item" href="pages/formato-plan-pruebas-web.html">Plan de pruebas web</a></li>
+              <li><a class="dropdown-item" href="pages/casos-prueba-web.html">Casos de Prueba web</a></li>
             </ul>
           </li>
         </ul>
@@ -34,8 +35,8 @@
   <main class="container py-4 py-lg-5">
     <section class="hero p-4 p-md-5 mb-5">
       <p class="eyebrow mb-2">Calidad de software · Semana 4</p>
-      <h1 class="display-5 fw-bold">Pruebas enfocadas en un sitio web</h1>
-      <p class="lead mt-3 mb-4">Consulta el plan, prepara la ejecución, registra los resultados y comunica hallazgos de forma clara.</p>
+      <h1 class="display-5 fw-bold">Pruebas de API y web</h1>
+      <p class="lead mt-3 mb-4">Consulta los planes y casos de prueba para API y web, registra resultados y comunica hallazgos con evidencia.</p>
       <a class="btn btn-light btn-lg fw-semibold" href="#secciones">Explorar secciones</a>
     </section>
 
@@ -51,9 +52,9 @@
         <aside class="content-card bg-white p-4">
           <h2 class="h5">Estado conocido</h2>
           <ul class="mb-0">
-            <li>Los casos disponibles figuran como pendientes.</li>
-            <li>Las herramientas de ejecución web aún deben definirse.</li>
-            <li>No hay resultados para declarar aprobación o rechazo.</li>
+            <li>La ejecución API del 30 de noviembre de 2026 registró 35 casos aprobados.</li>
+            <li>Los casos web son propuestas y requieren ejecución en su entorno.</li>
+            <li>Se observaron respuestas HTTP 500 ante identificadores con formato inválido.</li>
           </ul>
         </aside>
       </div>
@@ -67,27 +68,32 @@
       <div class="row g-4">
         <div class="col-md-6 col-lg-4">
           <a class="card topic-card topic-card--green" href="pages/plan-pruebas.html"><div class="card-body">
-            <span class="topic-category">Planificación</span><h3>Plan de pruebas web</h3><p>Alcance, estrategia, criterios, herramientas por definir y riesgos.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
+          <span class="topic-category">Planificación API</span><h3>Plan de Pruebas API</h3><p>Alcance, estrategia y criterios para los servicios de candidatos, comentarios y adjuntos.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
           </div></a>
         </div>
         <div class="col-md-6 col-lg-4">
-          <a class="card topic-card topic-card--violet" href="pages/formato-plan-pruebas-web.html"><div class="card-body">
-            <span class="topic-category">Plantilla</span><h3>Formato del plan web</h3><p>Una estructura reutilizable para documentar un ciclo de pruebas.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
+          <a class="card topic-card topic-card--violet" href="pages/casos-prueba.html"><div class="card-body">
+          <span class="topic-category">Ejecución API</span><h3>Casos de Prueba API</h3><p>35 casos ejecutados con Postman y sus resultados documentados.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
           </div></a>
         </div>
         <div class="col-md-6 col-lg-4">
-          <a class="card topic-card topic-card--orange" href="pages/casos-prueba.html"><div class="card-body">
-            <span class="topic-category">Ejecución</span><h3>Casos de prueba</h3><p>Consulta, busca y revisa los escenarios actualmente documentados.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
+          <a class="card topic-card topic-card--orange" href="pages/conclusion-ejecucion.html"><div class="card-body">
+          <span class="topic-category">Resultados API</span><h3>Conclusión Test API</h3><p>Hallazgos y conclusión según los resultados observados en la ejecución.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
           </div></a>
         </div>
         <div class="col-md-6 col-lg-4">
-          <a class="card topic-card topic-card--teal" href="pages/conclusion-ejecucion.html"><div class="card-body">
-            <span class="topic-category">Resultados</span><h3>Conclusión de ejecución</h3><p>Resume lo que se puede concluir a partir de la evidencia disponible.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
+          <a class="card topic-card topic-card--teal" href="pages/recomendaciones-desarrollador.html"><div class="card-body">
+          <span class="topic-category">Mejoras API</span><h3>recomendaciones al desarrollador (API)</h3><p>Mejoras priorizadas a partir de las pruebas API y del entorno configurado.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
           </div></a>
         </div>
         <div class="col-md-6 col-lg-4">
-          <a class="card topic-card topic-card--rose" href="pages/recomendaciones-desarrollador.html"><div class="card-body">
-            <span class="topic-category">Comunicación</span><h3>Recomendaciones al desarrollador</h3><p>Acciones prácticas para preparar, corregir y validar entregas.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
+          <a class="card topic-card topic-card--rose" href="pages/formato-plan-pruebas-web.html"><div class="card-body">
+          <span class="topic-category">Planificación web</span><h3>Plan de pruebas web</h3><p>Plan automatizado para la aplicación disponible en localhost:4200/inicio.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
+          </div></a>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <a class="card topic-card topic-card--green" href="pages/casos-prueba-web.html"><div class="card-body">
+          <span class="topic-category">Casos web</span><h3>Casos de Prueba web</h3><p>Formato con Gherkin y escenarios sugeridos para automatización.</p><span class="topic-link">Abrir sección <span aria-hidden="true">→</span></span>
           </div></a>
         </div>
       </div>

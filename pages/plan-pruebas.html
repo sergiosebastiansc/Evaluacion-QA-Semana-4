@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan de pruebas de API para los servicios de candidatos, comentarios y adjuntos.">
+  <title>Plan de Pruebas API | Evaluación QA · Semana 4</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+  <style>
+    #planContent h1,
+    #planContent h2,
+    #planContent h3 {
+      color: var(--qa-ink);
+      scroll-margin-top: 1.5rem;
+    }
+
+    #planContent h1 {
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    #planContent h2 {
+      margin-top: 2.5rem;
+      padding-bottom: .55rem;
+      border-bottom: 1px solid #e3e9f2;
+      font-size: 1.55rem;
+    }
+
+    #planContent h3 {
+      margin-top: 1.5rem;
+      font-size: 1.15rem;
+    }
+
+    #planContent table {
+      margin-bottom: 1.5rem;
+    }
+
+    #planContent pre {
+      padding: 1rem;
+      overflow-x: auto;
+      background: #f3f6fa;
+      border-radius: .5rem;
+    }
+
+    #planContent blockquote {
+      padding: .25rem 1rem;
+      color: #53657c;
+      border-left: .25rem solid var(--qa-blue);
+    }
+
+    #planToc a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">Evaluación QA · Semana 4</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegación"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Menú de secciones</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item active" aria-current="page" href="plan-pruebas.html">Plan de Pruebas API</a></li>
+              <li><a class="dropdown-item" href="casos-prueba.html">Casos de Prueba API</a></li>
+              <li><a class="dropdown-item" href="conclusion-ejecucion.html">Conclusión Test API</a></li>
+              <li><a class="dropdown-item" href="recomendaciones-desarrollador.html">recomendaciones al desarrollador (API)</a></li>
+              <li><a class="dropdown-item" href="formato-plan-pruebas-web.html">Plan de pruebas web</a></li>
+              <li><a class="dropdown-item" href="casos-prueba-web.html">Casos de Prueba web</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Inicio</a></li><li class="breadcrumb-item active" aria-current="page">Plan de Pruebas API</li></ol></nav>
+    <header class="page-heading mb-4">
+      <p class="text-primary fw-semibold mb-1">Planificación API</p>
+      <h1 class="display-6 fw-bold">Plan de Pruebas API</h1>
+      <p class="lead text-secondary">Alcance, estrategia y criterios para validar los servicios REST de candidatos, comentarios y adjuntos.</p>
+      <a class="btn btn-outline-primary" href="../docs/planDePruebas.md" download>Descargar plan Markdown</a>
+      <a class="btn btn-primary ms-1" href="casos-prueba.html">Consultar casos ejecutados</a>
+    </header>
+
+    <div class="row g-4">
+      <aside class="col-lg-3">
+        <nav class="content-card bg-white p-3 p-lg-4 sticky-lg-top" aria-label="Secciones del plan" style="top: 1rem;">
+          <h2 class="h6">Contenido del plan</h2>
+          <ol id="planToc" class="small ps-3 mb-0"><li class="text-secondary">Cargando índice…</li></ol>
+        </nav>
+      </aside>
+      <div class="col-lg-9">
+        <div id="planError" class="alert alert-danger" role="alert" hidden>No se pudo cargar el plan. Inicia el sitio con un servidor local y vuelve a intentarlo.</div>
+        <article id="planContent" class="content-card bg-white p-4 p-lg-5" aria-live="polite">
+          <p class="text-secondary mb-0">Cargando el plan de pruebas…</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container py-4 border-top"><nav class="section-navigation" aria-label="Navegación de secciones"><a class="btn btn-outline-primary" href="../index.html">← Volver al inicio</a><a class="btn btn-primary" href="casos-prueba.html">Siguiente: Casos de Prueba API →</a></nav></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/lib/marked.umd.js"></script>
+  <script src="../assets/js/plan-pruebas.js"></script>
+</body>
+</html>
